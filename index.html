@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  >
+
+  <meta name="theme-color" content="#07111f">
+
+  <title>MatchLive</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- LUCIDE -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-icon">
+        <i data-lucide="radio"></i>
+      </div>
+
+      <div>
+        <strong>MatchLive</strong>
+        <span>LIVE SPORTS</span>
+      </div>
+
+    </div>
+
+
+    <button
+      class="header-btn"
+      id="searchButton"
+      aria-label="Search"
+    >
+      <i data-lucide="search"></i>
+    </button>
+
+  </header>
+
+
+  <!-- =====================================================
+       SEARCH
+  ====================================================== -->
+
+  <div
+    class="search-panel"
+    id="searchPanel"
+    hidden
+  >
+
+    <div class="search-box">
+
+      <i data-lucide="search"></i>
+
+      <input
+        type="search"
+        id="matchSearch"
+        placeholder="Search matches, teams..."
+        autocomplete="off"
+      >
+
+      <button
+        id="closeSearch"
+        aria-label="Close search"
+      >
+        <i data-lucide="x"></i>
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main class="home-container">
+
+
+    <!-- ===================================================
+         HERO
+    ==================================================== -->
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <span class="eyebrow">
+          YOUR MATCH CENTRE
+        </span>
+
+        <h1>
+          Watch the game.<br>
+          <span>Live.</span>
+        </h1>
+
+        <p>
+          Follow live matches, scores and updates
+          from one place.
+        </p>
+
+      </div>
+
+      <div class="hero-glow"></div>
+
+    </section>
+
+
+    <!-- ===================================================
+         AD BANNER 1
+    ==================================================== -->
+
+    <div class="banner-ad">
+
+      <span>ADVERTISEMENT</span>
+
+      <div class="ad-placeholder">
+        Banner Advertisement
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         LIVE MATCHES
+    ==================================================== -->
+
+    <section class="match-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="section-title">
+
+            <span class="live-dot"></span>
+
+            <h2>Live Now</h2>
+
+          </div>
+
+          <p>
+            Matches happening right now
+          </p>
+
+        </div>
+
+
+        <button
+          class="see-more"
+          data-see-more="live"
+        >
+          See more
+          <i data-lucide="chevron-right"></i>
+        </button>
+
+      </div>
+
+
+      <!-- Firebase will populate this -->
+
+      <div
+        class="match-list"
+        id="liveMatches"
+      >
+
+        <!-- Loading -->
+
+        <div class="loading-state">
+
+          <div class="loading-spinner"></div>
+
+          <span>
+            Loading live matches...
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         UPCOMING MATCHES
+    ==================================================== -->
+
+    <section class="match-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <div class="section-title">
+
+            <i data-lucide="calendar-days"></i>
+
+            <h2>Upcoming</h2>
+
+          </div>
+
+          <p>
+            Don't miss the next game
+          </p>
+
+        </div>
+
+
+        <button
+          class="see-more"
+          data-see-more="upcoming"
+        >
+          See more
+          <i data-lucide="chevron-right"></i>
+        </button>
+
+      </div>
+
+
+      <!-- Firebase will populate this -->
+
+      <div
+        class="match-list"
+        id="upcomingMatches"
+      >
+
+        <div class="loading-state">
+
+          <div class="loading-spinner"></div>
+
+          <span>
+            Loading upcoming matches...
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         AD BANNER 2
+    ==================================================== -->
+
+    <div class="banner-ad">
+
+      <span>ADVERTISEMENT</span>
+
+      <div class="ad-placeholder">
+        Banner Advertisement
+      </div>
+
+    </div>
+
+
+    <!-- ===================================================
+         FOOTER
+    ==================================================== -->
+
+    <footer class="site-footer">
+
+      <div class="footer-brand">
+
+        <div class="brand-icon small">
+          <i data-lucide="radio"></i>
+        </div>
+
+        <strong>MatchLive</strong>
+
+      </div>
+
+
+      <p>
+        Live matches. Real-time updates.
+      </p>
+
+
+      <div class="footer-links">
+
+        <a href="#">
+          About
+        </a>
+
+        <a href="#">
+          Contact
+        </a>
+
+        <a href="#">
+          Privacy
+        </a>
+
+      </div>
+
+
+      <span class="copyright">
+        © 2026 MatchLive
+      </span>
+
+    </footer>
+
+  </main>
+
+
+  <!-- =====================================================
+       TOAST
+  ====================================================== -->
+
+  <div
+    class="toast"
+    id="toast"
+  >
+
+    <i data-lucide="info"></i>
+
+    <span id="toastMessage">
+      Message
+    </span>
+
+  </div>
+
+
+  <!-- =====================================================
+       FIREBASE
+       
+       We will connect the real Firebase module here.
+  ====================================================== -->
+
+  <script type="module">
+import { listenForMatches } from "./firebase.js";
+
+const liveEl = document.getElementById("liveMatches");
+const upcomingEl = document.getElementById("upcomingMatches");
+const searchButton = document.getElementById("searchButton");
+const searchPanel = document.getElementById("searchPanel");
+const closeSearch = document.getElementById("closeSearch");
+const searchInput = document.getElementById("matchSearch");
+
+lucide.createIcons();
+
+function esc(v) {
+  const d = document.createElement("div"); d.textContent = v ?? ""; return d.innerHTML;
+}
+function attr(v) {
+  return String(v ?? "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function dateText(date, time) {
+  if (!date) return time || "Date TBA";
+  const d = new Date(`${date}T${time || "00:00"}`);
+  if (Number.isNaN(d.getTime())) return `${date}${time ? ` • ${time}` : ""}`;
+  return `${d.toLocaleDateString(undefined,{day:"numeric",month:"short"})}${time ? ` • ${time}` : ""}`;
+}
+function isLive(m) { return m.status === "live" || m.status === "halftime"; }
+
+function card(match) {
+  const live = isLive(match);
+  const el = document.createElement("article");
+  el.className = "match-card";
+  el.dataset.matchId = match.id;
+  el.innerHTML = `
+    <button class="match-card-button" type="button">
+      <div class="match-card-top">
+        <span class="competition">${esc(match.competition || "Football")}</span>
+        ${live ? `<span class="live-badge"><span></span>${match.status === "halftime" ? "HALF TIME" : "LIVE"}</span>` : `<span class="upcoming-badge">${match.status === "finished" ? "FINISHED" : "UPCOMING"}</span>`}
+      </div>
+      <div class="teams">
+        <div class="team"><div class="team-logo">${match.homeLogo ? `<img src="${attr(match.homeLogo)}" alt="">` : `<span>${esc(match.homeShort || (match.homeTeam||"H").charAt(0))}</span>`}</div><strong>${esc(match.homeTeam || "Home")}</strong></div>
+        <div class="match-middle">
+          ${live || match.status === "finished" ? `<strong class="home-score">${Number(match.homeScore||0)}</strong><span>:</span><strong class="away-score">${Number(match.awayScore||0)}</strong><small>${live ? esc(match.minute ? `${match.minute}'` : "LIVE") : "FULL TIME"}</small>` : `<strong class="vs">VS</strong><small>${dateText(match.date,match.time)}</small>`}
+        </div>
+        <div class="team"><div class="team-logo">${match.awayLogo ? `<img src="${attr(match.awayLogo)}" alt="">` : `<span>${esc(match.awayShort || (match.awayTeam||"A").charAt(0))}</span>`}</div><strong>${esc(match.awayTeam || "Away")}</strong></div>
+      </div>
+      <div class="${live ? "match-live-info" : "match-upcoming-info"}">
+        <span><i data-lucide="${live ? "radio" : "map-pin"}"></i>${live ? "Watch live" : esc(match.venue || "View match details")}</span>
+        <i data-lucide="chevron-right"></i>
+      </div>
+    </button>`;
+  el.querySelector("button").addEventListener("click",()=>location.href=`watch.html?id=${encodeURIComponent(match.id)}`);
+  return el;
+}
+function empty(el, message) {
+  el.innerHTML = `<div class="empty-state"><div class="empty-icon"><i data-lucide="calendar-off"></i></div><strong>No matches</strong><span>${esc(message)}</span></div>`;
+}
+function render(matches) {
+  const query = searchInput.value.trim().toLowerCase();
+  const visible = matches.filter(m => !query || `${m.homeTeam||""} ${m.awayTeam||""} ${m.competition||""} ${m.venue||""}`.toLowerCase().includes(query));
+  const live = visible.filter(isLive);
+  const upcoming = visible.filter(m=>m.status === "upcoming");
+  liveEl.innerHTML = ""; upcomingEl.innerHTML = "";
+  if (live.length) live.slice(0,4).forEach(m=>liveEl.appendChild(card(m))); else empty(liveEl,"No matches are live right now.");
+  if (upcoming.length) upcoming.slice(0,4).forEach(m=>upcomingEl.appendChild(card(m))); else empty(upcomingEl,"No upcoming matches yet.");
+  lucide.createIcons();
+}
+
+searchButton.addEventListener("click",()=>{ searchPanel.hidden=false; setTimeout(()=>searchInput.focus(),50); });
+closeSearch.addEventListener("click",()=>{ searchPanel.hidden=true; searchInput.value=""; });
+searchInput.addEventListener("input",()=>window.__renderMatches?.());
+document.querySelectorAll("[data-see-more]").forEach(btn=>btn.addEventListener("click",()=>location.href=`match.html?type=${btn.dataset.seeMore}`));
+
+window.__renderMatches = ()=>{};
+listenForMatches(matches=>{
+  window.__renderMatches = ()=>render(matches);
+  render(matches);
+}, error=>{
+  console.error(error);
+  empty(liveEl,"Firebase could not load matches.");
+  empty(upcomingEl,"Firebase could not load matches.");
+});
+</script>
+
+
+</body>
+</html>

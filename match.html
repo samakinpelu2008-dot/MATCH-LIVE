@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#06101d"
+  >
+
+  <title>Matches — MatchLive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="topbar">
+
+    <a
+      href="index.html"
+      class="back-button"
+      aria-label="Back"
+    >
+
+      <i data-lucide="arrow-left"></i>
+
+    </a>
+
+
+    <div class="page-brand">
+
+      <strong id="pageTitle">
+        Matches
+      </strong>
+
+      <span id="pageSubtitle">
+        All matches
+      </span>
+
+    </div>
+
+
+    <button
+      class="header-btn"
+      id="searchButton"
+      aria-label="Search"
+    >
+
+      <i data-lucide="search"></i>
+
+    </button>
+
+  </header>
+
+
+  <!-- =====================================================
+       SEARCH
+  ====================================================== -->
+
+  <div
+    class="search-panel"
+    id="searchPanel"
+    hidden
+  >
+
+    <div class="search-box">
+
+      <i data-lucide="search"></i>
+
+      <input
+        type="search"
+        id="matchSearch"
+        placeholder="Search teams or matches..."
+        autocomplete="off"
+      >
+
+      <button
+        id="closeSearch"
+        aria-label="Close search"
+      >
+
+        <i data-lucide="x"></i>
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main class="matches-container">
+
+
+    <!-- ===================================================
+         PAGE INTRO
+    ==================================================== -->
+
+    <section class="matches-intro">
+
+      <div>
+
+        <span
+          class="eyebrow"
+          id="introEyebrow"
+        >
+          MATCH CENTRE
+        </span>
+
+        <h1 id="introTitle">
+          All Matches
+        </h1>
+
+        <p id="introDescription">
+          Follow every match on MatchLive.
+        </p>
+
+      </div>
+
+
+      <div
+        class="matches-count"
+        id="matchesCount"
+      >
+        0 matches
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         FILTERS
+    ==================================================== -->
+
+    <div class="match-filters">
+
+      <button
+        class="filter-button active"
+        data-filter="all"
+      >
+        All
+      </button>
+
+      <button
+        class="filter-button"
+        data-filter="live"
+      >
+        <span class="mini-live-dot"></span>
+        Live
+      </button>
+
+      <button
+        class="filter-button"
+        data-filter="upcoming"
+      >
+        <i data-lucide="calendar"></i>
+        Upcoming
+      </button>
+
+      <button
+        class="filter-button"
+        data-filter="finished"
+      >
+        Finished
+      </button>
+
+    </div>
+
+
+    <!-- ===================================================
+         MATCHES
+    ==================================================== -->
+
+    <section>
+
+      <div
+        class="matches-list"
+        id="matchesList"
+      >
+
+        <div class="loading-state">
+
+          <div class="loading-spinner"></div>
+
+          <span>
+            Loading matches...
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         LOAD MORE
+    ==================================================== -->
+
+    <button
+      class="load-more-btn"
+      id="loadMore"
+      hidden
+    >
+
+      <i data-lucide="plus"></i>
+
+      Load more
+
+    </button>
+
+
+    <!-- ===================================================
+         AD
+    ==================================================== -->
+
+    <div class="banner-ad matches-ad">
+
+      <span>
+        ADVERTISEMENT
+      </span>
+
+      <div class="ad-placeholder">
+        Banner Advertisement
+      </div>
+
+    </div>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script type="module">
+import { listenForMatches } from "./firebase.js";
+
+const params = new URLSearchParams(location.search);
+const pageType = params.get("type") || "all";
+const list = document.getElementById("matchesList");
+const count = document.getElementById("matchesCount");
+const searchButton = document.getElementById("searchButton");
+const searchPanel = document.getElementById("searchPanel");
+const closeSearch = document.getElementById("closeSearch");
+const searchInput = document.getElementById("matchSearch");
+let allMatches=[];
+let selectedFilter=pageType === "live" || pageType === "upcoming" ? pageType : "all";
+
+function esc(v){const d=document.createElement("div");d.textContent=v??"";return d.innerHTML;}
+function attr(v){return String(v??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function live(m){return m.status==="live"||m.status==="halftime";}
+function dateText(date,time){if(!date)return time||"Date TBA";const d=new Date(`${date}T${time||"00:00"}`);if(Number.isNaN(d.getTime()))return `${date}${time?` • ${time}`:""}`;return `${d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})}${time?` • ${time}`:""}`;}
+function setupText(){
+  const config={live:["Live Matches","Live now","LIVE MATCH CENTRE","Live Matches","Watch and follow matches happening right now."],upcoming:["Upcoming","Coming soon","UPCOMING MATCHES","Upcoming Matches","See what's coming next."],all:["Matches","All matches","MATCH CENTRE","All Matches","Follow every match on MatchLive."]}[pageType]||["Matches","All matches","MATCH CENTRE","All Matches","Follow every match on MatchLive."];
+  ["pageTitle","pageSubtitle","introEyebrow","introTitle","introDescription"].forEach((id,i)=>document.getElementById(id).textContent=config[i]);
+}
+setupText();
+lucide.createIcons();
+
+function createCard(m){
+ const card=document.createElement("article");card.className="match-card";
+ const isLive=live(m); const finished=m.status==="finished";
+ card.innerHTML=`<button class="full-match-button" type="button">
+  <div class="match-card-top"><span class="competition">${esc(m.competition||"Football")}</span><span class="${isLive?"live-badge":"upcoming-badge"}">${isLive?`<span></span>${m.status==="halftime"?"HALF TIME":"LIVE"}`:(finished?"FINISHED":"UPCOMING")}</span></div>
+  <div class="teams"><div class="team"><div class="team-logo">${m.homeLogo?`<img src="${attr(m.homeLogo)}" alt="">`:`<span>${esc(m.homeShort||(m.homeTeam||"H").charAt(0))}</span>`}</div><strong>${esc(m.homeTeam||"Home")}</strong></div>
+  <div class="match-middle">${isLive||finished?`<strong class="home-score">${Number(m.homeScore||0)}</strong><span>:</span><strong class="away-score">${Number(m.awayScore||0)}</strong><small>${isLive?esc(m.minute?`${m.minute}'`:"LIVE"):"FULL TIME"}</small>`:`<strong class="vs">VS</strong><small>${dateText(m.date,m.time)}</small>`}</div>
+  <div class="team"><div class="team-logo">${m.awayLogo?`<img src="${attr(m.awayLogo)}" alt="">`:`<span>${esc(m.awayShort||(m.awayTeam||"A").charAt(0))}</span>`}</div><strong>${esc(m.awayTeam||"Away")}</strong></div></div>
+  <div class="${isLive?"match-live-info":"match-upcoming-info"}"><span><i data-lucide="${isLive?"radio":"map-pin"}"></i>${isLive?"Watch live":esc(m.venue||"View match details")}</span><i data-lucide="chevron-right"></i></div>
+ </button>`;
+ card.querySelector("button").addEventListener("click",()=>location.href=`watch.html?id=${encodeURIComponent(m.id)}`);return card;
+}
+function render(){
+ const q=searchInput.value.trim().toLowerCase();
+ const filtered=allMatches.filter(m=>{
+  const f=selectedFilter==="all"||m.status===selectedFilter||(selectedFilter==="live"&&m.status==="halftime");
+  const p=pageType==="all"||m.status===pageType||(pageType==="live"&&m.status==="halftime");
+  const t=`${m.homeTeam||""} ${m.awayTeam||""} ${m.competition||""} ${m.venue||""}`.toLowerCase();
+  return f&&p&&(!q||t.includes(q));
+ });
+ count.textContent=`${filtered.length} ${filtered.length===1?"match":"matches"}`;
+ list.innerHTML="";
+ if(!filtered.length){list.innerHTML=`<div class="empty-state"><div class="empty-icon"><i data-lucide="calendar-off"></i></div><strong>No matches found</strong><span>There are no matches in this section.</span></div>`;lucide.createIcons();return;}
+ filtered.forEach(m=>list.appendChild(createCard(m)));lucide.createIcons();
+}
+
+document.querySelectorAll(".filter-button").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter-button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");selectedFilter=btn.dataset.filter;render();}));
+searchButton.addEventListener("click",()=>{searchPanel.hidden=false;setTimeout(()=>searchInput.focus(),50);});
+closeSearch.addEventListener("click",()=>{searchPanel.hidden=true;searchInput.value="";render();});
+searchInput.addEventListener("input",render);
+listenForMatches(matches=>{allMatches=matches;render();},err=>{console.error(err);list.innerHTML=`<div class="empty-state"><strong>Could not load matches</strong><span>${esc(err?.code||err?.message||"Firebase error")}</span></div>`;});
+</script>
+
+
+
+</body>
+</html>

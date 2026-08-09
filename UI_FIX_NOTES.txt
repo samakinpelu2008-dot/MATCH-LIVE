@@ -1,0 +1,8 @@
+The screenshot problem was caused by watch.html containing many watch-specific classes
+(.watch-container, .watch-match-header, .watch-teams, .watch-score, .watch-panel, chat UI, etc.)
+while style.css contained no styles for those classes.
+
+The result was the browser rendering the match details as mostly unstyled normal HTML.
+
+This build adds the complete mobile-first Watch/Match Detail stylesheet and keeps the
+existing Firebase functionality intact.

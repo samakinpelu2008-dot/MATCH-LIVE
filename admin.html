@@ -1,0 +1,1869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#06101d"
+  >
+
+  <title>Admin — MatchLive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body class="admin-body">
+
+
+  <!-- =====================================================
+       ADMIN HEADER
+  ====================================================== -->
+
+  <header class="topbar">
+
+    <a
+      href="index.html"
+      class="back-button"
+    >
+      <i data-lucide="arrow-left"></i>
+    </a>
+
+
+    <div class="page-brand">
+
+      <strong>
+        MatchLive Admin
+      </strong>
+
+      <span>
+        Match control centre
+      </span>
+
+    </div>
+
+
+    <button
+      class="header-btn"
+      id="refreshButton"
+      aria-label="Refresh"
+    >
+
+      <i data-lucide="refresh-cw"></i>
+
+    </button>
+
+  </header>
+
+
+  <!-- =====================================================
+       ADMIN MAIN
+  ====================================================== -->
+
+  <main class="admin-container">
+
+
+    <!-- ===================================================
+         DASHBOARD
+    ==================================================== -->
+
+    <section class="admin-dashboard">
+
+      <div class="admin-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            CONTROL CENTRE
+          </span>
+
+          <h1>
+            Dashboard
+          </h1>
+
+        </div>
+
+
+        <button
+          class="create-match-btn"
+          id="createMatchButton"
+        >
+
+          <i data-lucide="plus"></i>
+
+          New Match
+
+        </button>
+
+      </div>
+
+
+      <!-- SUMMARY -->
+
+      <div class="admin-summary">
+
+        <div class="admin-stat">
+
+          <span>
+            Live
+          </span>
+
+          <strong id="liveCount">
+            0
+          </strong>
+
+        </div>
+
+
+        <div class="admin-stat">
+
+          <span>
+            Upcoming
+          </span>
+
+          <strong id="upcomingCount">
+            0
+          </strong>
+
+        </div>
+
+
+        <div class="admin-stat">
+
+          <span>
+            Finished
+          </span>
+
+          <strong id="finishedCount">
+            0
+          </strong>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         MATCHES
+    ==================================================== -->
+
+    <section class="admin-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <strong>
+            Matches
+          </strong>
+
+          <span>
+            Tap a match to control it
+          </span>
+
+        </div>
+
+
+        <button
+          class="small-action"
+          id="adminFilterButton"
+        >
+
+          <i data-lucide="filter"></i>
+
+        </button>
+
+      </div>
+
+
+      <div
+        class="admin-match-list"
+        id="adminMatchList"
+      >
+
+        <div class="loading-state">
+
+          <div class="loading-spinner"></div>
+
+          <span>
+            Loading matches...
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         QUICK CONTROLS
+    ==================================================== -->
+
+    <section class="admin-section">
+
+      <div class="section-heading">
+
+        <div>
+
+          <strong>
+            Quick Controls
+          </strong>
+
+          <span>
+            Control what viewers see
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="admin-controls-grid">
+
+
+        <button
+          class="admin-control"
+          id="rewardedAdButton"
+        >
+
+          <div class="admin-control-icon">
+
+            <i data-lucide="megaphone"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Show Rewarded Ad
+            </strong>
+
+            <span>
+              Trigger ad for viewers
+            </span>
+
+          </div>
+
+        </button>
+
+
+        <button
+          class="admin-control"
+          id="announcementButton"
+        >
+
+          <div class="admin-control-icon">
+
+            <i data-lucide="bell"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Announcement
+            </strong>
+
+            <span>
+              Send message to viewers
+            </span>
+
+          </div>
+
+        </button>
+
+
+        <button
+          class="admin-control"
+          id="chatControlButton"
+        >
+
+          <div class="admin-control-icon">
+
+            <i data-lucide="message-square"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Chat Control
+            </strong>
+
+            <span>
+              Manage fan chat
+            </span>
+
+          </div>
+
+        </button>
+
+
+        <button
+          class="admin-control"
+          id="viewerButton"
+        >
+
+          <div class="admin-control-icon">
+
+            <i data-lucide="users"></i>
+
+          </div>
+
+          <div>
+
+            <strong>
+              Viewers
+            </strong>
+
+            <span id="viewerCount">
+              0 watching
+            </span>
+
+          </div>
+
+        </button>
+
+
+      </div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       CREATE MATCH MODAL
+  ====================================================== -->
+
+  <div
+    class="modal"
+    id="createMatchModal"
+    hidden
+  >
+
+    <div class="modal-box admin-modal">
+
+      <button
+        class="modal-close"
+        data-close="createMatchModal"
+      >
+
+        <i data-lucide="x"></i>
+
+      </button>
+
+
+      <div class="admin-modal-heading">
+
+        <div class="modal-icon-box">
+
+          <i data-lucide="plus"></i>
+
+        </div>
+
+        <div>
+
+          <h3>
+            Create Match
+          </h3>
+
+          <p>
+            Add a new match to MatchLive.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <form
+        id="createMatchForm"
+        class="admin-form"
+      >
+
+
+        <!-- COMPETITION -->
+
+        <label>
+
+          <span>
+            Competition
+          </span>
+
+          <input
+            type="text"
+            id="newCompetition"
+            placeholder="e.g. Church Championship"
+            required
+          >
+
+        </label>
+
+
+        <!-- COUNTRY -->
+
+        <label>
+
+          <span>
+            Country / Region
+          </span>
+
+          <input
+            type="text"
+            id="newCountry"
+            placeholder="e.g. Nigeria"
+          >
+
+        </label>
+
+
+        <!-- HOME TEAM -->
+
+        <label>
+
+          <span>
+            Home Team
+          </span>
+
+          <input
+            type="text"
+            id="newHomeTeam"
+            placeholder="Home team"
+            required
+          >
+
+        </label>
+
+
+        <!-- AWAY TEAM -->
+
+        <label>
+
+          <span>
+            Away Team
+          </span>
+
+          <input
+            type="text"
+            id="newAwayTeam"
+            placeholder="Away team"
+            required
+          >
+
+        </label>
+
+
+        <!-- DATE -->
+
+        <label>
+
+          <span>
+            Match Date
+          </span>
+
+          <input
+            type="date"
+            id="newDate"
+            required
+          >
+
+        </label>
+
+
+        <!-- TIME -->
+
+        <label>
+
+          <span>
+            Kickoff Time
+          </span>
+
+          <input
+            type="time"
+            id="newTime"
+            required
+          >
+
+        </label>
+
+
+        <!-- VENUE -->
+
+        <label>
+
+          <span>
+            Venue
+          </span>
+
+          <input
+            type="text"
+            id="newVenue"
+            placeholder="Venue"
+          >
+
+        </label>
+
+
+        <!-- YOUTUBE -->
+
+        <label>
+
+          <span>
+            YouTube Video ID
+          </span>
+
+          <input
+            type="text"
+            id="newYoutubeId"
+            placeholder="e.g. dQw4w9WgXcQ"
+          >
+
+          <small>
+            You can enter the YouTube video ID or paste the full YouTube URL.
+          </small>
+
+        </label>
+
+
+        <!-- SUBMIT -->
+
+        <button
+          type="submit"
+          class="admin-submit"
+        >
+
+          <i data-lucide="plus"></i>
+
+          Create Match
+
+        </button>
+
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       MATCH CONTROL MODAL
+  ====================================================== -->
+
+  <div
+    class="modal"
+    id="controlMatchModal"
+    hidden
+  >
+
+    <div class="modal-box admin-control-modal">
+
+      <button
+        class="modal-close"
+        data-close="controlMatchModal"
+      >
+
+        <i data-lucide="x"></i>
+
+      </button>
+
+
+      <!-- MATCH TITLE -->
+
+      <div class="control-match-heading">
+
+        <span
+          class="control-competition"
+          id="controlCompetition"
+        >
+          Competition
+        </span>
+
+        <h3>
+
+          <span id="controlHome">
+            Home
+          </span>
+
+          <strong>
+            vs
+          </strong>
+
+          <span id="controlAway">
+            Away
+          </span>
+
+        </h3>
+
+
+        <span
+          class="control-status"
+          id="controlStatus"
+        >
+          UPCOMING
+        </span>
+
+      </div>
+
+
+      <!-- ===============================================
+           MATCH DETAILS
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+          <strong>Match Details</strong>
+          <span>Edit the fixture information</span>
+        </div>
+
+        <div class="admin-form">
+          <label class="admin-field">
+            <span>Competition</span>
+            <input type="text" id="editCompetition">
+          </label>
+
+          <label class="admin-field">
+            <span>Country / Region</span>
+            <input type="text" id="editCountry" placeholder="e.g. Nigeria">
+          </label>
+
+          <label class="admin-field">
+            <span>Home Team</span>
+            <input type="text" id="editHomeTeam">
+          </label>
+
+          <label class="admin-field">
+            <span>Away Team</span>
+            <input type="text" id="editAwayTeam">
+          </label>
+
+          <label class="admin-field">
+            <span>Date</span>
+            <input type="date" id="editDate">
+          </label>
+
+          <label class="admin-field">
+            <span>Kickoff Time</span>
+            <input type="time" id="editTime">
+          </label>
+
+          <label class="admin-field">
+            <span>Venue</span>
+            <input type="text" id="editVenue">
+          </label>
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           MATCH STATUS
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Match Status
+          </strong>
+
+          <span>
+            What viewers see
+          </span>
+
+        </div>
+
+
+        <div class="status-buttons">
+
+          <button
+            data-status="upcoming"
+            class="status-button"
+          >
+            Upcoming
+          </button>
+
+          <button
+            data-status="live"
+            class="status-button live"
+          >
+            <span></span>
+            Start Live
+          </button>
+
+          <button
+            data-status="halftime"
+            class="status-button"
+          >
+            Half Time
+          </button>
+
+          <button
+            data-status="finished"
+            class="status-button"
+          >
+            Full Time
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           SCORE
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Score
+          </strong>
+
+          <span>
+            Update the live score
+          </span>
+
+        </div>
+
+
+        <div class="score-controls">
+
+
+          <div class="score-team">
+
+            <span id="scoreHomeName">
+              Home
+            </span>
+
+            <div class="score-editor">
+
+              <button
+                class="score-minus"
+                data-score="home"
+                data-change="-1"
+              >
+                −
+              </button>
+
+              <strong id="editHomeScore">
+                0
+              </strong>
+
+              <button
+                class="score-plus"
+                data-score="home"
+                data-change="1"
+              >
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <span class="score-colon">
+            :
+          </span>
+
+
+          <div class="score-team">
+
+            <span id="scoreAwayName">
+              Away
+            </span>
+
+            <div class="score-editor">
+
+              <button
+                class="score-minus"
+                data-score="away"
+                data-change="-1"
+              >
+                −
+              </button>
+
+              <strong id="editAwayScore">
+                0
+              </strong>
+
+              <button
+                class="score-plus"
+                data-score="away"
+                data-change="1"
+              >
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           MATCH MINUTE
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Match Minute
+          </strong>
+
+          <span>
+            Current match time
+          </span>
+
+        </div>
+
+
+        <div class="minute-editor">
+
+          <input
+            type="number"
+            id="matchMinuteInput"
+            min="0"
+            max="150"
+            placeholder="67"
+          >
+
+          <span>
+            minutes
+          </span>
+
+          <button
+            id="updateMinuteButton"
+          >
+            Update
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           STATISTICS
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Statistics
+          </strong>
+
+          <span>
+            Update live match stats
+          </span>
+
+        </div>
+
+
+        <div class="stats-editor">
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Possession
+            </span>
+
+            <input
+              type="number"
+              id="editHomePossession"
+              min="0"
+              max="100"
+              value="50"
+            >
+
+            <span>
+              %
+            </span>
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayPossession"
+              min="0"
+              max="100"
+              value="50"
+            >
+
+            <span>
+              %
+            </span>
+
+          </div>
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Shots
+            </span>
+
+            <input
+              type="number"
+              id="editHomeShots"
+              min="0"
+              value="0"
+            >
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayShots"
+              min="0"
+              value="0"
+            >
+
+          </div>
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Shots on target
+            </span>
+
+            <input
+              type="number"
+              id="editHomeShotsTarget"
+              min="0"
+              value="0"
+            >
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayShotsTarget"
+              min="0"
+              value="0"
+            >
+
+          </div>
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Corners
+            </span>
+
+            <input
+              type="number"
+              id="editHomeCorners"
+              min="0"
+              value="0"
+            >
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayCorners"
+              min="0"
+              value="0"
+            >
+
+          </div>
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Fouls
+            </span>
+
+            <input
+              type="number"
+              id="editHomeFouls"
+              min="0"
+              value="0"
+            >
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayFouls"
+              min="0"
+              value="0"
+            >
+
+          </div>
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Yellow Cards
+            </span>
+
+            <input
+              type="number"
+              id="editHomeYellow"
+              min="0"
+              value="0"
+            >
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayYellow"
+              min="0"
+              value="0"
+            >
+
+          </div>
+
+
+          <div class="stat-editor-row">
+
+            <span>
+              Red Cards
+            </span>
+
+            <input
+              type="number"
+              id="editHomeRed"
+              min="0"
+              value="0"
+            >
+
+            <span>
+              —
+            </span>
+
+            <input
+              type="number"
+              id="editAwayRed"
+              min="0"
+              value="0"
+            >
+
+          </div>
+
+
+        </div>
+
+
+        <button
+          class="save-stats-button"
+          id="saveStatsButton"
+        >
+
+          <i data-lucide="save"></i>
+
+          Save Statistics
+
+        </button>
+
+      </div>
+
+
+      <!-- ===============================================
+           YOUTUBE
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Livestream
+          </strong>
+
+          <span>
+            Connect your broadcast
+          </span>
+
+        </div>
+
+
+        <label class="admin-field">
+
+          <span>
+            YouTube Video ID
+          </span>
+
+          <input
+            type="text"
+            id="editYoutubeId"
+            placeholder="YouTube video ID"
+          >
+
+        </label>
+
+
+        <button
+          class="save-stats-button"
+          id="saveYoutubeButton"
+        >
+
+          <i data-lucide="youtube"></i>
+
+          Save Stream
+
+        </button>
+
+      </div>
+
+
+      <!-- ===============================================
+           GOAL / EVENT
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Add Match Event
+          </strong>
+
+          <span>
+            Goal, card or other event
+          </span>
+
+        </div>
+
+
+        <div class="event-editor">
+
+          <select id="eventType">
+
+            <option value="goal">
+              ⚽ Goal
+            </option>
+
+            <option value="yellow">
+              🟨 Yellow Card
+            </option>
+
+            <option value="red">
+              🟥 Red Card
+            </option>
+
+            <option value="substitution">
+              🔄 Substitution
+            </option>
+
+          </select>
+
+
+          <select id="eventTeam">
+
+            <option value="home">
+              Home Team
+            </option>
+
+            <option value="away">
+              Away Team
+            </option>
+
+          </select>
+
+
+          <input
+            type="text"
+            id="eventPlayer"
+            placeholder="Player name"
+          >
+
+
+          <input
+            type="number"
+            id="eventMinute"
+            min="0"
+            placeholder="Minute"
+          >
+
+
+          <button
+            id="addEventButton"
+          >
+
+            <i data-lucide="plus"></i>
+
+            Add Event
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           ANNOUNCEMENT
+      ================================================ -->
+
+      <div class="control-section">
+
+        <div class="control-section-title">
+
+          <strong>
+            Viewer Announcement
+          </strong>
+
+          <span>
+            Send a message to everyone
+          </span>
+
+        </div>
+
+
+        <div class="announcement-editor">
+
+          <textarea
+            id="announcementText"
+            maxlength="250"
+            placeholder="Type announcement..."
+          ></textarea>
+
+
+          <button
+            id="sendAnnouncementButton"
+          >
+
+            <i data-lucide="send"></i>
+
+            Send Announcement
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===============================================
+           SAVE
+      ================================================ -->
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+
+        <button
+          class="save-match-button"
+          id="saveMatchButton"
+          type="button"
+        >
+          <i data-lucide="save"></i>
+          Save Match Changes
+        </button>
+
+        <button
+          class="save-match-button"
+          id="deleteMatchButton"
+          type="button"
+          style="background:#2a1015;border-color:#6b2029;"
+        >
+          <i data-lucide="trash-2"></i>
+          Delete Match
+        </button>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       TOAST
+  ====================================================== -->
+
+  <div
+    class="toast"
+    id="adminToast"
+  >
+
+    <i data-lucide="check-circle"></i>
+
+    <span>
+      Saved
+    </span>
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script type="module">
+import {
+  saveMatch,
+  updateMatch,
+  deleteMatch,
+  listenForMatches,
+  sendAnnouncement,
+  showRewardedAd
+} from "./firebase.js";
+
+lucide.createIcons();
+
+let currentMatch = null;
+let matches = [];
+let unsubscribe = null;
+
+const matchList = document.getElementById("adminMatchList");
+const createModal = document.getElementById("createMatchModal");
+const controlModal = document.getElementById("controlMatchModal");
+
+function value(id) {
+  return document.getElementById(id)?.value?.trim() || "";
+}
+
+function number(id) {
+  return Number(document.getElementById(id)?.value) || 0;
+}
+
+function escapeHTML(v) {
+  const div = document.createElement("div");
+  div.textContent = v ?? "";
+  return div.innerHTML;
+}
+
+function showToast(message) {
+  const toast = document.getElementById("adminToast");
+  toast.querySelector("span").textContent = message;
+  toast.classList.add("show");
+  clearTimeout(window.adminToastTimer);
+  window.adminToastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function setBusy(button, busy, text) {
+  if (!button) return;
+  button.disabled = busy;
+  if (busy) {
+    button.dataset.originalText = button.textContent.trim();
+    button.textContent = text || "Saving...";
+  } else if (button.dataset.originalText) {
+    button.textContent = button.dataset.originalText;
+    delete button.dataset.originalText;
+  }
+  lucide.createIcons();
+}
+
+function renderMatches() {
+  matchList.innerHTML = "";
+
+  if (!matches.length) {
+    matchList.innerHTML = `
+      <div class="admin-empty">
+        <i data-lucide="calendar-plus"></i>
+        <strong>No matches yet</strong>
+        <span>Create your first match above.</span>
+      </div>`;
+    lucide.createIcons();
+    updateSummary();
+    return;
+  }
+
+  matches.forEach(match => matchList.appendChild(createAdminMatchCard(match)));
+  lucide.createIcons();
+  updateSummary();
+}
+
+function createAdminMatchCard(match) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "admin-match-card";
+
+  card.innerHTML = `
+    <div class="admin-match-card-top">
+      <span>${escapeHTML(match.competition || "Match")}</span>
+      <span class="admin-match-status ${escapeHTML(match.status || "upcoming")}">
+        ${match.status === "live" ? "● LIVE" : escapeHTML((match.status || "upcoming").toUpperCase())}
+      </span>
+    </div>
+
+    <div class="admin-match-teams">
+      <div><strong>${escapeHTML(match.homeTeam || "Home")}</strong></div>
+      <div class="admin-match-score">
+        ${match.status === "upcoming" ? "VS" : `${match.homeScore || 0} : ${match.awayScore || 0}`}
+      </div>
+      <div><strong>${escapeHTML(match.awayTeam || "Away")}</strong></div>
+    </div>
+
+    <div class="admin-match-bottom">
+      <span><i data-lucide="calendar"></i>${escapeHTML(match.date || "TBA")}</span>
+      <span><i data-lucide="settings-2"></i>Edit Match</span>
+    </div>`;
+  card.addEventListener("click", () => openMatchControl(match.id));
+  return card;
+}
+
+function openMatchControl(matchId) {
+  const match = matches.find(m => m.id === matchId);
+  if (!match) return;
+
+  currentMatch = { ...match, stats: { ...(match.stats || {}) }, events: [...(match.events || [])] };
+
+  document.getElementById("controlCompetition").textContent = currentMatch.competition || "Competition";
+  document.getElementById("controlHome").textContent = currentMatch.homeTeam || "Home";
+  document.getElementById("controlAway").textContent = currentMatch.awayTeam || "Away";
+
+  document.getElementById("editCompetition").value = currentMatch.competition || "";
+  document.getElementById("editCountry").value = currentMatch.country || "";
+  document.getElementById("editHomeTeam").value = currentMatch.homeTeam || "";
+  document.getElementById("editAwayTeam").value = currentMatch.awayTeam || "";
+  document.getElementById("editDate").value = currentMatch.date || "";
+  document.getElementById("editTime").value = currentMatch.time || "";
+  document.getElementById("editVenue").value = currentMatch.venue || "";
+
+  document.getElementById("scoreHomeName").textContent = currentMatch.homeTeam || "Home";
+  document.getElementById("scoreAwayName").textContent = currentMatch.awayTeam || "Away";
+  document.getElementById("editHomeScore").textContent = currentMatch.homeScore || 0;
+  document.getElementById("editAwayScore").textContent = currentMatch.awayScore || 0;
+  document.getElementById("matchMinuteInput").value = currentMatch.minute || 0;
+  document.getElementById("editYoutubeId").value = currentMatch.youtubeId || "";
+
+  loadStats(currentMatch);
+  updateControlStatus();
+  controlModal.hidden = false;
+}
+
+document.getElementById("createMatchButton").addEventListener("click", () => {
+  createModal.hidden = false;
+});
+
+document.getElementById("createMatchForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const match = {
+    id: "match-" + Date.now(),
+    status: "upcoming",
+    competition: value("newCompetition"),
+    country: value("newCountry"),
+    homeTeam: value("newHomeTeam"),
+    awayTeam: value("newAwayTeam"),
+    date: value("newDate"),
+    time: value("newTime"),
+    venue: value("newVenue"),
+    youtubeId: value("newYoutubeId"),
+    homeScore: 0,
+    awayScore: 0,
+    minute: 0,
+    stats: {
+      homePossession: 50, awayPossession: 50,
+      homeShots: 0, awayShots: 0,
+      homeShotsTarget: 0, awayShotsTarget: 0,
+      homeCorners: 0, awayCorners: 0,
+      homeFouls: 0, awayFouls: 0,
+      homeYellow: 0, awayYellow: 0,
+      homeRed: 0, awayRed: 0
+    },
+    events: [],
+    chatEnabled: true
+  };
+
+  const button = event.submitter;
+  setBusy(button, true, "Creating...");
+
+  try {
+    await saveMatch(match);
+    createModal.hidden = true;
+    event.target.reset();
+    showToast("Match created and saved");
+  } catch (error) {
+    console.error(error);
+    showToast("Firebase error: " + (error.code || error.message || "Could not save"));
+  } finally {
+    setBusy(button, false);
+  }
+});
+
+document.querySelectorAll(".status-button").forEach(button => {
+  button.addEventListener("click", async () => {
+    if (!currentMatch) return;
+
+    const newStatus = button.dataset.status;
+    currentMatch.status = newStatus;
+    updateControlStatus();
+
+    try {
+      await updateMatch(currentMatch.id, { status: newStatus });
+      showToast("Status updated");
+    } catch (error) {
+      console.error(error);
+      showToast("Could not update status");
+    }
+  });
+});
+
+function updateControlStatus() {
+  if (!currentMatch) return;
+  document.getElementById("controlStatus").textContent = (currentMatch.status || "upcoming").toUpperCase();
+
+  document.querySelectorAll(".status-button").forEach(button => {
+    button.classList.toggle("selected", button.dataset.status === currentMatch.status);
+  });
+}
+
+document.querySelectorAll("[data-score]").forEach(button => {
+  button.addEventListener("click", async () => {
+    if (!currentMatch) return;
+
+    const team = button.dataset.score;
+    const change = Number(button.dataset.change);
+    const key = team === "home" ? "homeScore" : "awayScore";
+    currentMatch[key] = Math.max(0, (currentMatch[key] || 0) + change);
+
+    document.getElementById(team === "home" ? "editHomeScore" : "editAwayScore").textContent = currentMatch[key];
+
+    try {
+      await updateMatch(currentMatch.id, { [key]: currentMatch[key] });
+      showToast("Score saved");
+    } catch (error) {
+      console.error(error);
+      showToast("Could not save score");
+    }
+  });
+});
+
+document.getElementById("updateMinuteButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+  currentMatch.minute = number("matchMinuteInput");
+
+  try {
+    await updateMatch(currentMatch.id, { minute: currentMatch.minute });
+    showToast("Match minute saved");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not save minute");
+  }
+});
+
+function loadStats(match) {
+  const stats = match.stats || {};
+  const fields = [
+    ["editHomePossession", stats.homePossession],
+    ["editAwayPossession", stats.awayPossession],
+    ["editHomeShots", stats.homeShots],
+    ["editAwayShots", stats.awayShots],
+    ["editHomeShotsTarget", stats.homeShotsTarget],
+    ["editAwayShotsTarget", stats.awayShotsTarget],
+    ["editHomeCorners", stats.homeCorners],
+    ["editAwayCorners", stats.awayCorners],
+    ["editHomeFouls", stats.homeFouls],
+    ["editAwayFouls", stats.awayFouls],
+    ["editHomeYellow", stats.homeYellow],
+    ["editAwayYellow", stats.awayYellow],
+    ["editHomeRed", stats.homeRed],
+    ["editAwayRed", stats.awayRed]
+  ];
+
+  fields.forEach(([id, val]) => {
+    document.getElementById(id).value = val ?? 0;
+  });
+}
+
+document.getElementById("saveStatsButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+
+  currentMatch.stats = {
+    homePossession: number("editHomePossession"),
+    awayPossession: number("editAwayPossession"),
+    homeShots: number("editHomeShots"),
+    awayShots: number("editAwayShots"),
+    homeShotsTarget: number("editHomeShotsTarget"),
+    awayShotsTarget: number("editAwayShotsTarget"),
+    homeCorners: number("editHomeCorners"),
+    awayCorners: number("editAwayCorners"),
+    homeFouls: number("editHomeFouls"),
+    awayFouls: number("editAwayFouls"),
+    homeYellow: number("editHomeYellow"),
+    awayYellow: number("editAwayYellow"),
+    homeRed: number("editHomeRed"),
+    awayRed: number("editAwayRed")
+  };
+
+  try {
+    await updateMatch(currentMatch.id, { stats: currentMatch.stats });
+    showToast("Statistics saved");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not save statistics");
+  }
+});
+
+document.getElementById("saveYoutubeButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+
+  currentMatch.youtubeId = value("editYoutubeId");
+
+  try {
+    await updateMatch(currentMatch.id, { youtubeId: currentMatch.youtubeId });
+    showToast("Livestream saved");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not save livestream");
+  }
+});
+
+document.getElementById("addEventButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+
+  const event = {
+    id: "event-" + Date.now(),
+    type: value("eventType"),
+    team: value("eventTeam"),
+    player: value("eventPlayer"),
+    minute: number("eventMinute")
+  };
+
+  currentMatch.events = currentMatch.events || [];
+  currentMatch.events.push(event);
+  currentMatch.stats = currentMatch.stats || {};
+
+  if (event.type === "yellow") {
+    const key = event.team === "home" ? "homeYellow" : "awayYellow";
+    currentMatch.stats[key] = (currentMatch.stats[key] || 0) + 1;
+  }
+
+  if (event.type === "red") {
+    const key = event.team === "home" ? "homeRed" : "awayRed";
+    currentMatch.stats[key] = (currentMatch.stats[key] || 0) + 1;
+  }
+
+  if (event.type === "goal") {
+    const key = event.team === "home" ? "homeScore" : "awayScore";
+    currentMatch[key] = (currentMatch[key] || 0) + 1;
+  }
+
+  document.getElementById("eventPlayer").value = "";
+  document.getElementById("eventMinute").value = "";
+  document.getElementById("editHomeScore").textContent = currentMatch.homeScore || 0;
+  document.getElementById("editAwayScore").textContent = currentMatch.awayScore || 0;
+
+  try {
+    await updateMatch(currentMatch.id, {
+      events: currentMatch.events,
+      stats: currentMatch.stats,
+      homeScore: currentMatch.homeScore || 0,
+      awayScore: currentMatch.awayScore || 0
+    });
+    showToast("Event saved");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not save event");
+  }
+});
+
+document.getElementById("sendAnnouncementButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+
+  const message = value("announcementText");
+  if (!message) {
+    showToast("Write an announcement first");
+    return;
+  }
+
+  try {
+    await sendAnnouncement(currentMatch.id, message);
+    document.getElementById("announcementText").value = "";
+    showToast("Announcement sent");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not send announcement");
+  }
+});
+
+document.getElementById("saveMatchButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+
+  currentMatch.competition = value("editCompetition");
+  currentMatch.country = value("editCountry");
+  currentMatch.homeTeam = value("editHomeTeam");
+  currentMatch.awayTeam = value("editAwayTeam");
+  currentMatch.date = value("editDate");
+  currentMatch.time = value("editTime");
+  currentMatch.venue = value("editVenue");
+  currentMatch.minute = number("matchMinuteInput");
+  currentMatch.youtubeId = value("editYoutubeId");
+
+  const button = document.getElementById("saveMatchButton");
+  setBusy(button, true, "Saving...");
+
+  try {
+    await saveMatch(currentMatch);
+    showToast("All match changes saved");
+    controlModal.hidden = true;
+  } catch (error) {
+    console.error(error);
+    showToast("Could not save changes");
+  } finally {
+    setBusy(button, false);
+  }
+});
+
+document.getElementById("deleteMatchButton").addEventListener("click", async () => {
+  if (!currentMatch) return;
+
+  const ok = confirm(`Delete ${currentMatch.homeTeam || "Home"} vs ${currentMatch.awayTeam || "Away"}?`);
+  if (!ok) return;
+
+  try {
+    await deleteMatch(currentMatch.id);
+    currentMatch = null;
+    controlModal.hidden = true;
+    showToast("Match deleted");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not delete match");
+  }
+});
+
+document.getElementById("rewardedAdButton").addEventListener("click", async () => {
+  if (!currentMatch) {
+    showToast("Open a match first");
+    return;
+  }
+
+  try {
+    await showRewardedAd(currentMatch.id);
+    showToast("Rewarded ad command sent");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not send ad command");
+  }
+});
+
+document.getElementById("announcementButton").addEventListener("click", () => {
+  if (!currentMatch) {
+    showToast("Open a match first");
+    return;
+  }
+  document.getElementById("announcementText").focus();
+});
+
+document.getElementById("chatControlButton").addEventListener("click", async () => {
+  if (!currentMatch) {
+    showToast("Open a match first");
+    return;
+  }
+  const enabled = currentMatch.chatEnabled !== false;
+  try {
+    await updateMatch(currentMatch.id, { chatEnabled: !enabled });
+    currentMatch.chatEnabled = !enabled;
+    showToast(!enabled ? "Fan chat enabled" : "Fan chat disabled");
+  } catch (error) {
+    console.error(error);
+    showToast("Could not change chat status");
+  }
+});
+
+document.getElementById("viewerButton").addEventListener("click", () => {
+  showToast("Viewer count is shown on the live match page");
+});
+
+document.querySelectorAll("[data-close]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.close).hidden = true;
+  });
+});
+
+document.getElementById("refreshButton").addEventListener("click", () => {
+  // The Firebase listener is already real-time; this simply re-renders current data.
+  renderMatches();
+  showToast("Dashboard refreshed");
+});
+
+function updateSummary() {
+  const live = matches.filter(m => m.status === "live").length;
+  const upcoming = matches.filter(m => m.status === "upcoming").length;
+  const finished = matches.filter(m => m.status === "finished").length;
+
+  document.getElementById("liveCount").textContent = live;
+  document.getElementById("upcomingCount").textContent = upcoming;
+  document.getElementById("finishedCount").textContent = finished;
+}
+
+// Firebase is the source of truth.
+unsubscribe = listenForMatches(
+  firebaseMatches => {
+    matches = firebaseMatches;
+    renderMatches();
+
+    // Keep the open editor in sync when another save changes the same match.
+    if (currentMatch) {
+      const fresh = matches.find(m => m.id === currentMatch.id);
+      if (fresh) currentMatch = {
+        ...fresh,
+        stats: { ...(fresh.stats || {}) },
+        events: [...(fresh.events || [])]
+      };
+    }
+  },
+  error => {
+    console.error(error);
+    matchList.innerHTML = `
+      <div class="admin-empty">
+        <strong>Firebase connection failed</strong>
+        <span>${escapeHTML(error?.code || error?.message || "Check your database rules and connection.")}</span>
+      </div>`;
+  }
+);
+
+renderMatches();
+</script>
+
+</body>
+</html>

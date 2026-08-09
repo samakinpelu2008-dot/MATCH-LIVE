@@ -1,0 +1,5 @@
+MATCHLIVE FINAL BUILD
+
+Includes the complete existing Admin, Homepage, Match details, Watch page, Firebase Realtime Database, live stats, YouTube stream support, chat, voting, likes, presence, announcements, rewarded-ad command, and long-press chat actions.
+
+Long-press is implemented with movement tolerance so normal Android finger movement does not cancel it.

@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#06101d"
+  >
+
+  <title>Match — MatchLive</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       HEADER
+  ====================================================== -->
+
+  <header class="topbar watch-topbar">
+
+    <a
+      href="index.html"
+      class="back-button"
+      aria-label="Back"
+    >
+      <i data-lucide="arrow-left"></i>
+    </a>
+
+
+    <div class="page-brand">
+
+      <strong id="headerCompetition">
+        Match
+      </strong>
+
+      <span id="headerStatus">
+        MatchLive
+      </span>
+
+    </div>
+
+
+    <button
+      class="header-btn"
+      id="shareButton"
+      aria-label="Share"
+    >
+
+      <i data-lucide="share-2"></i>
+
+    </button>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN
+  ====================================================== -->
+
+  <main class="watch-container">
+
+
+    <!-- ===================================================
+         VIDEO
+    ==================================================== -->
+
+    <section
+      class="video-section"
+      id="videoSection"
+    >
+
+      <div
+        class="video-wrapper"
+        id="videoWrapper"
+      >
+
+        <!--
+          YouTube iframe is inserted here when the match
+          has a YouTube video ID.
+        -->
+
+        <div class="video-placeholder">
+
+          <div class="video-placeholder-icon">
+
+            <i data-lucide="play"></i>
+
+          </div>
+
+          <strong>
+            Match stream
+          </strong>
+
+          <span>
+            Waiting for the broadcast...
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- LIVE OVERLAY -->
+
+      <div
+        class="video-live-label"
+        id="videoLiveLabel"
+        hidden
+      >
+
+        <span></span>
+
+        LIVE
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         MATCH HEADER
+    ==================================================== -->
+
+    <section class="watch-match-header">
+
+
+      <div class="watch-competition">
+
+        <span id="competitionName">
+          Football
+        </span>
+
+        <span
+          class="watch-live-status"
+          id="liveStatus"
+        >
+          UPCOMING
+        </span>
+
+      </div>
+
+
+      <div class="watch-teams">
+
+
+        <!-- HOME -->
+
+        <div class="watch-team">
+
+          <div
+            class="watch-team-logo"
+            id="homeLogo"
+          >
+            H
+          </div>
+
+          <strong id="homeTeam">
+            Home
+          </strong>
+
+        </div>
+
+
+        <!-- SCORE -->
+
+        <div class="watch-score">
+
+
+          <div
+            class="score-row"
+            id="scoreRow"
+          >
+
+            <strong id="homeScore">
+              0
+            </strong>
+
+            <span>
+              :
+            </span>
+
+            <strong id="awayScore">
+              0
+            </strong>
+
+          </div>
+
+
+          <strong
+            class="watch-vs"
+            id="vsText"
+            hidden
+          >
+            VS
+          </strong>
+
+
+          <small id="matchMinute">
+            —
+          </small>
+
+        </div>
+
+
+        <!-- AWAY -->
+
+        <div class="watch-team">
+
+          <div
+            class="watch-team-logo"
+            id="awayLogo"
+          >
+            A
+          </div>
+
+          <strong id="awayTeam">
+            Away
+          </strong>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- MATCH META -->
+
+      <div
+        class="watch-match-meta"
+        id="matchMeta"
+      >
+
+        <span>
+
+          <i data-lucide="map-pin"></i>
+
+          <span id="venue">
+            Venue TBA
+          </span>
+
+        </span>
+
+
+        <span>
+
+          <i data-lucide="calendar"></i>
+
+          <span id="matchDate">
+            Date TBA
+          </span>
+
+        </span>
+
+      </div>
+
+
+    </section>
+
+
+    <!-- ===================================================
+         ACTIONS
+    ==================================================== -->
+
+    <div class="watch-actions">
+
+
+      <button
+        class="watch-action"
+        id="likeButton"
+      >
+
+        <i data-lucide="heart"></i>
+
+        <span id="likeCount">
+          0
+        </span>
+
+      </button>
+
+
+      <button
+        class="watch-action"
+        id="shareButton2"
+      >
+
+        <i data-lucide="share-2"></i>
+
+        Share
+
+      </button>
+
+
+      <button
+        class="watch-action"
+        id="predictionButton"
+      >
+
+        <i data-lucide="trophy"></i>
+
+        Predict
+
+      </button>
+
+
+    </div>
+
+
+    <!-- ===================================================
+         TABS
+    ==================================================== -->
+
+    <nav class="watch-tabs">
+
+      <button
+        class="watch-tab active"
+        data-tab="overview"
+      >
+        Overview
+      </button>
+
+      <button
+        class="watch-tab"
+        data-tab="stats"
+      >
+        Stats
+      </button>
+
+      <button
+        class="watch-tab"
+        data-tab="events"
+      >
+        Events
+      </button>
+
+      <button
+        class="watch-tab"
+        data-tab="chat"
+      >
+        Chat
+      </button>
+
+    </nav>
+
+
+    <!-- ===================================================
+         OVERVIEW
+    ==================================================== -->
+
+    <section
+      class="watch-panel active"
+      id="panel-overview"
+    >
+
+      <div class="panel-card">
+
+        <div class="panel-card-title">
+
+          <i data-lucide="info"></i>
+
+          Match Information
+
+        </div>
+
+
+        <div class="info-grid">
+
+          <div>
+            <span>Competition</span>
+            <strong id="infoCompetition">
+              —
+            </strong>
+          </div>
+
+          <div>
+            <span>Venue</span>
+            <strong id="infoVenue">
+              —
+            </strong>
+          </div>
+
+          <div>
+            <span>Date</span>
+            <strong id="infoDate">
+              —
+            </strong>
+          </div>
+
+          <div>
+            <span>Country / Region</span>
+            <strong id="infoCountry">
+              —
+            </strong>
+          </div>
+
+          <div>
+            <span>Referee</span>
+            <strong id="infoReferee">
+              —
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- UPCOMING DETAILS -->
+
+      <div
+        class="panel-card"
+        id="upcomingDetails"
+        hidden
+      >
+
+        <div class="panel-card-title">
+
+          <i data-lucide="clock"></i>
+
+          Match Starts
+
+        </div>
+
+
+        <div class="countdown-box">
+
+          <strong id="countdown">
+            —
+          </strong>
+
+          <span>
+            until kickoff
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <!-- GOALSCORERS -->
+
+      <div class="panel-card">
+
+        <div class="panel-card-title">
+
+          <i data-lucide="goal"></i>
+
+          Goalscorers
+
+        </div>
+
+
+        <div
+          class="events-mini-list"
+          id="overviewGoals"
+        >
+
+          <div class="panel-empty">
+            No goals yet.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         STATS
+    ==================================================== -->
+
+    <section
+      class="watch-panel"
+      id="panel-stats"
+    >
+
+      <div class="panel-card">
+
+        <div class="panel-card-title">
+
+          <i data-lucide="chart-bar"></i>
+
+          Match Statistics
+
+        </div>
+
+
+        <!-- POSSESSION -->
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homePossession">
+              50%
+            </strong>
+
+            <span>
+              Possession
+            </span>
+
+            <strong id="awayPossession">
+              50%
+            </strong>
+
+          </div>
+
+
+          <div class="stat-bar">
+
+            <span
+              id="possessionHomeBar"
+              style="width: 50%"
+            ></span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SHOTS -->
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homeShots">
+              0
+            </strong>
+
+            <span>
+              Shots
+            </span>
+
+            <strong id="awayShots">
+              0
+            </strong>
+
+          </div>
+
+
+          <div class="stat-bar split">
+
+            <span
+              id="shotsHomeBar"
+              style="width: 50%"
+            ></span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SHOTS ON TARGET -->
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homeShotsTarget">
+              0
+            </strong>
+
+            <span>
+              Shots on target
+            </span>
+
+            <strong id="awayShotsTarget">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- CORNERS -->
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homeCorners">
+              0
+            </strong>
+
+            <span>
+              Corners
+            </span>
+
+            <strong id="awayCorners">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- FOULS -->
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homeFouls">
+              0
+            </strong>
+
+            <span>
+              Fouls
+            </span>
+
+            <strong id="awayFouls">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- CARDS -->
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homeYellow">
+              0
+            </strong>
+
+            <span>
+              Yellow cards
+            </span>
+
+            <strong id="awayYellow">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <div class="stat-row">
+
+          <div class="stat-values">
+
+            <strong id="homeRed">
+              0
+            </strong>
+
+            <span>
+              Red cards
+            </span>
+
+            <strong id="awayRed">
+              0
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         EVENTS
+    ==================================================== -->
+
+    <section
+      class="watch-panel"
+      id="panel-events"
+    >
+
+      <div class="panel-card">
+
+        <div class="panel-card-title">
+
+          <i data-lucide="list"></i>
+
+          Match Events
+
+        </div>
+
+
+        <div
+          class="event-list"
+          id="eventList"
+        >
+
+          <div class="panel-empty">
+            No events yet.
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         CHAT
+    ==================================================== -->
+
+    <section
+      class="watch-panel"
+      id="panel-chat"
+    >
+
+      <div class="chat-card">
+
+
+        <div class="chat-header">
+
+          <div>
+
+            <strong>
+              Fan Chat
+            </strong>
+
+            <span>
+              Talk about the match
+            </span>
+
+          </div>
+
+
+          <span
+            class="online-count"
+            id="onlineCount"
+          >
+            ● Live
+          </span>
+
+        </div>
+
+
+        <!-- MESSAGES -->
+
+        <div
+          class="chat-messages"
+          id="chatMessages"
+        >
+
+          <div class="chat-empty">
+
+            <i data-lucide="message-circle"></i>
+
+            <strong>
+              No messages yet
+            </strong>
+
+            <span>
+              Be the first to say something.
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <!-- REPLY PREVIEW -->
+        <div class="chat-reply-preview" id="chatReplyPreview" hidden>
+          <div class="chat-reply-preview-copy">
+            <span>Replying to <strong id="replyToName">Fan</strong></span>
+            <p id="replyToText"></p>
+          </div>
+          <button type="button" id="cancelReply" aria-label="Cancel reply">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <!-- QUICK EMOJIS -->
+
+        <div class="quick-emojis">
+
+          <button data-emoji="🔥">
+            🔥
+          </button>
+
+          <button data-emoji="⚽">
+            ⚽
+          </button>
+
+          <button data-emoji="😂">
+            😂
+          </button>
+
+          <button data-emoji="❤️">
+            ❤️
+          </button>
+
+          <button data-emoji="👏">
+            👏
+          </button>
+
+          <button data-emoji="😱">
+            😱
+          </button>
+
+        </div>
+
+
+        <!-- MESSAGE INPUT -->
+
+        <form
+          class="chat-input"
+          id="chatForm"
+        >
+
+          <button
+            type="button"
+            id="emojiButton"
+            aria-label="Emoji"
+          >
+
+            <i data-lucide="smile"></i>
+
+          </button>
+
+
+          <input
+            type="text"
+            id="chatInput"
+            maxlength="250"
+            placeholder="Say something..."
+            autocomplete="off"
+          >
+
+
+          <button
+            type="button"
+            id="voiceButton"
+            aria-label="Voice note"
+          >
+
+            <i data-lucide="mic"></i>
+
+          </button>
+
+
+          <button
+            type="submit"
+            class="send-button"
+            aria-label="Send"
+          >
+
+            <i data-lucide="send"></i>
+
+          </button>
+
+        </form>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         PREDICTION
+    ==================================================== -->
+
+    <section class="prediction-card">
+
+      <div class="prediction-heading">
+
+        <div>
+
+          <strong>
+            Who will win?
+          </strong>
+
+          <span>
+            Make your prediction
+          </span>
+
+        </div>
+
+        <i data-lucide="trophy"></i>
+
+      </div>
+
+
+      <div class="prediction-options">
+
+        <button
+          class="prediction-option"
+          data-prediction="home"
+        >
+
+          <span id="predictionHome">
+            Home
+          </span>
+
+          <strong id="homeVotes">
+            0%
+          </strong>
+
+        </button>
+
+
+        <button
+          class="prediction-option"
+          data-prediction="draw"
+        >
+
+          <span>
+            Draw
+          </span>
+
+          <strong id="drawVotes">
+            0%
+          </strong>
+
+        </button>
+
+
+        <button
+          class="prediction-option"
+          data-prediction="away"
+        >
+
+          <span id="predictionAway">
+            Away
+          </span>
+
+          <strong id="awayVotes">
+            0%
+          </strong>
+
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         AD
+    ==================================================== -->
+
+    <div class="banner-ad">
+
+      <span>
+        ADVERTISEMENT
+      </span>
+
+      <div class="ad-placeholder">
+        Banner Advertisement
+      </div>
+
+    </div>
+
+
+  </main>
+
+
+  <!-- =====================================================
+       SHARE MODAL
+  ====================================================== -->
+
+  <div
+    class="modal"
+    id="shareModal"
+    hidden
+  >
+
+    <div class="modal-box">
+
+      <button
+        class="modal-close"
+        id="closeShare"
+      >
+
+        <i data-lucide="x"></i>
+
+      </button>
+
+      <i
+        data-lucide="share-2"
+        class="modal-icon"
+      ></i>
+
+      <h3>
+        Share Match
+      </h3>
+
+      <p>
+        Share this match with your friends.
+      </p>
+
+
+      <button
+        class="copy-link"
+        id="copyMatchLink"
+      >
+
+        <i data-lucide="copy"></i>
+
+        Copy match link
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script type="module">
+import {
+  listenForMatch,
+  listenForChat,
+  sendChat,
+  deleteChat,
+  listenForLikes,
+  toggleLike,
+  listenForVotes,
+  castVote,
+  listenForPresence,
+  connectPresence,
+  listenForCommand
+} from "./firebase.js";
+
+lucide.createIcons();
+const params=new URLSearchParams(location.search);
+const matchId=params.get("id");
+let currentMatch=null;
+let countdownTimer=null;
+let visitorId=localStorage.getItem("matchlive_visitor_id");
+if(!visitorId){visitorId="v_"+crypto.randomUUID();localStorage.setItem("matchlive_visitor_id",visitorId);}
+let visitorName=localStorage.getItem("matchlive_name");
+if(!visitorName){visitorName="Fan "+Math.floor(1000+Math.random()*9000);localStorage.setItem("matchlive_name",visitorName);}
+
+const $=id=>document.getElementById(id);
+const esc=v=>{const d=document.createElement("div");d.textContent=v??"";return d.innerHTML;};
+function formatDate(date,time){if(!date)return time||"Date TBA";const d=new Date(`${date}T${time||"00:00"}`);if(Number.isNaN(d.getTime()))return `${date}${time?` • ${time}`:""}`;return `${d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"})}${time?` • ${time}`:""}`;}
+function isLive(m){return m?.status==="live"||m?.status==="halftime";}
+function youtubeId(value){
+  if(!value)return "";
+  const v=String(value).trim();
+  if(/^[A-Za-z0-9_-]{6,}$/.test(v))return v;
+  try{
+    const u=new URL(v);
+    if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];
+    if(u.searchParams.get("v"))return u.searchParams.get("v");
+    const parts=u.pathname.split("/").filter(Boolean); const i=parts.indexOf("embed"); if(i>=0)return parts[i+1]||"";
+  }catch{}
+  return "";
+}
+function toast(msg){let t=$("watchToast");if(!t){t=document.createElement("div");t.id="watchToast";t.className="toast";t.innerHTML='<i data-lucide="info"></i><span></span>';document.body.appendChild(t);lucide.createIcons();}t.querySelector("span").textContent=msg;t.classList.add("show");clearTimeout(window.__toast);window.__toast=setTimeout(()=>t.classList.remove("show"),2500);}
+
+// Tabs
+const tabs=document.querySelectorAll(".watch-tab"), panels=document.querySelectorAll(".watch-panel");
+tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(t=>t.classList.remove("active"));panels.forEach(p=>p.classList.remove("active"));tab.classList.add("active");$("panel-"+tab.dataset.tab).classList.add("active");}));
+
+// Share
+function shareMatch(){const url=location.href;if(navigator.share){navigator.share({title:currentMatch?`${currentMatch.homeTeam} vs ${currentMatch.awayTeam}`:"MatchLive",url}).catch(()=>{});}else{navigator.clipboard?.writeText(url).then(()=>toast("Match link copied")).catch(()=>toast("Copy the link from your browser"));}}
+$("shareButton")?.addEventListener("click",shareMatch);$("shareButton2")?.addEventListener("click",shareMatch);
+$("closeShare")?.addEventListener("click",()=>$("shareModal").hidden=true);$("copyMatchLink")?.addEventListener("click",()=>{navigator.clipboard?.writeText(location.href).then(()=>{toast("Match link copied");$("shareModal").hidden=true;});});
+
+// Like
+let liked=localStorage.getItem(`matchlive_liked_${matchId}`)==="1";
+$("likeButton")?.addEventListener("click",async()=>{if(!matchId)return;try{await toggleLike(matchId,visitorId,liked);liked=!liked;localStorage.setItem(`matchlive_liked_${matchId}`,liked?"1":"0");$("likeButton").classList.toggle("liked",liked);}catch(e){console.error(e);toast("Could not update like");}});
+listenForLikes(matchId,data=>{$("likeCount").textContent=Object.keys(data||{}).length;$("likeButton").classList.toggle("liked",liked);},e=>console.warn(e));
+
+// Prediction
+let myVote=localStorage.getItem(`matchlive_vote_${matchId}`)||"";
+document.querySelectorAll(".prediction-option").forEach(btn=>btn.addEventListener("click",async()=>{try{await castVote(matchId,visitorId,btn.dataset.prediction);myVote=btn.dataset.prediction;localStorage.setItem(`matchlive_vote_${matchId}`,myVote);document.querySelectorAll(".prediction-option").forEach(b=>b.classList.toggle("selected",b.dataset.prediction===myVote));toast("Prediction saved");}catch(e){console.error(e);toast("Could not save prediction");}}));
+listenForVotes(matchId,data=>{const vals={home:0,draw:0,away:0};Object.values(data||{}).forEach(v=>{if(v?.choice in vals)vals[v.choice]++;});const total=vals.home+vals.draw+vals.away;const pct=k=>total?Math.round(vals[k]/total*100):0;$("homeVotes").textContent=pct("home")+"%";$("drawVotes").textContent=pct("draw")+"%";$("awayVotes").textContent=pct("away")+"%";document.querySelectorAll(".prediction-option").forEach(b=>b.classList.toggle("selected",b.dataset.prediction===myVote));});
+
+function renderVideo(m){const id=youtubeId(m.youtubeId);const wrapper=$("videoWrapper");const live=isLive(m);if(id&&live){wrapper.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&autoplay=1&mute=1" title="MatchLive livestream" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;$("videoLiveLabel").hidden=false;}else{wrapper.innerHTML=`<div class="video-placeholder"><div class="video-placeholder-icon"><i data-lucide="${m.status==="upcoming"?"clock":"play"}"></i></div><strong>${m.status==="upcoming"?"Match stream not started":"Match stream"}</strong><span>${id&&!live?"The stream will appear here when the match goes live.":"Waiting for the broadcast..."}</span></div>`;$("videoLiveLabel").hidden=true;lucide.createIcons();}}
+function renderMatch(m){
+ currentMatch=m;
+ const chatEnabled=m.chatEnabled !== false;
+ if (chatForm) { chatInput.disabled=!chatEnabled; $("voiceButton").disabled=!chatEnabled; chatForm.querySelector(".send-button").disabled=!chatEnabled; }
+
+ document.title=`${m.homeTeam||"Home"} vs ${m.awayTeam||"Away"} — MatchLive`;
+ $("headerCompetition").textContent=m.competition||"Match";$("headerStatus").textContent=(m.status||"upcoming").toUpperCase();
+ $("competitionName").textContent=m.competition||"Football";$("homeTeam").textContent=m.homeTeam||"Home";$("awayTeam").textContent=m.awayTeam||"Away";
+ $("homeScore").textContent=Number(m.homeScore||0);$("awayScore").textContent=Number(m.awayScore||0);$("matchMinute").textContent=isLive(m)?(m.minute?`${m.minute}'`:"LIVE"):m.status==="finished"?"FULL TIME":"—";
+ $("liveStatus").textContent=m.status==="live"?"LIVE":m.status==="halftime"?"HALF TIME":m.status==="finished"?"FULL TIME":"UPCOMING";
+ $("venue").textContent=m.venue||"Venue TBA";$("matchDate").textContent=formatDate(m.date,m.time);
+ $("infoCompetition").textContent=m.competition||"—";$("infoVenue").textContent=m.venue||"—";$("infoDate").textContent=formatDate(m.date,m.time);$("infoCountry").textContent=m.country||"—";$("infoReferee").textContent=m.referee||"Not assigned";
+ $("predictionHome").textContent=m.homeTeam||"Home";$("predictionAway").textContent=m.awayTeam||"Away";
+ [$("homeLogo"),$("awayLogo")].forEach((el,i)=>{const logo=i===0?m.homeLogo:m.awayLogo;const team=i===0?m.homeTeam:m.awayTeam;if(logo)el.innerHTML=`<img src="${esc(logo)}" alt="">`;else el.textContent=(team||"?").charAt(0).toUpperCase();});
+ $("upcomingDetails").hidden=m.status!=="upcoming"; if(m.status==="upcoming")startCountdown(m);else stopCountdown();
+ renderVideo(m);renderStats(m.stats||{});renderEvents(m.events||[]);renderGoals(m.events||[]);lucide.createIcons();
+}
+function renderStats(s){
+ const hp=Number(s.homePossession??50),ap=Number(s.awayPossession??50);$("homePossession").textContent=hp+"%";$("awayPossession").textContent=ap+"%";$("possessionHomeBar").style.width=Math.max(0,Math.min(100,hp))+"%";
+ const pairs=["Shots","ShotsTarget","Corners","Fouls","Yellow","Red"];pairs.forEach(k=>{$("home"+k).textContent=Number(s["home"+k]||0);$("away"+k).textContent=Number(s["away"+k]||0);});
+ const hs=Number(s.homeShots||0),as=Number(s.awayShots||0),total=hs+as;$("shotsHomeBar").style.width=(total?hs/total*100:50)+"%";
+}
+function eventIcon(type){return {goal:"circle-dot",yellow:"square",red:"square",substitution:"repeat-2"}[type]||"circle";}
+function renderEvents(events){const el=$("eventList");if(!events.length){el.innerHTML='<div class="panel-empty">No events yet.</div>';return;}el.innerHTML=events.slice().sort((a,b)=>(Number(a.minute)||0)-(Number(b.minute)||0)).map(e=>`<div class="event-item"><span class="event-minute">${esc(e.minute||"—")}'</span><span class="event-icon"><i data-lucide="${eventIcon(e.type)}"></i></span><div><strong>${esc(e.type||"Event").replace(/^./,x=>x.toUpperCase())}</strong><span>${esc(e.player||"")} ${e.team==="away"?"• "+esc(currentMatch?.awayTeam||"Away"):"• "+esc(currentMatch?.homeTeam||"Home")}</span></div></div>`).join("");lucide.createIcons();}
+function renderGoals(events){const goals=events.filter(e=>e.type==="goal");const el=$("overviewGoals");if(!goals.length){el.innerHTML='<div class="panel-empty">No goals yet.</div>';return;}el.innerHTML=goals.map(e=>`<div class="event-mini"><strong>${esc(e.minute||"—")}'</strong><span>⚽ ${esc(e.player||"Goal")} — ${esc(e.team==="away"?currentMatch.awayTeam:currentMatch.homeTeam)}</span></div>`).join("");}
+function startCountdown(m){stopCountdown();const target=new Date(`${m.date}T${m.time||"00:00"}`).getTime();const update=()=>{const diff=target-Date.now();if(diff<=0){$("countdown").textContent="Kickoff";return;}const h=Math.floor(diff/36e5),min=Math.floor(diff%36e5/6e4),sec=Math.floor(diff%6e4/1e3);$("countdown").textContent=`${h}h ${min}m ${sec}s`;};update();countdownTimer=setInterval(update,1000);}
+function stopCountdown(){if(countdownTimer)clearInterval(countdownTimer);countdownTimer=null;}
+
+// Chat
+const chatForm=$("chatForm"),chatInput=$("chatInput"),chatMessages=$("chatMessages");
+const chatReplyPreview=$("chatReplyPreview"),replyToName=$("replyToName"),replyToText=$("replyToText");
+let replyTarget=null;
+let chatMessagesData=[];
+let longPressTimer=null;
+let longPressStartX=0;
+let longPressStartY=0;
+let longPressTriggered=false;
+
+function replyPreviewText(m){
+  return m?.type==="voice" ? "🎤 Voice note" : (m?.text||"").slice(0,120);
+}
+
+function beginReply(message){
+  replyTarget={id:message.id,name:message.name||"Fan",text:message.text||"",type:message.type||"text"};
+  replyToName.textContent=replyTarget.name;
+  replyToText.textContent=replyPreviewText(message);
+  chatReplyPreview.hidden=false;
+  chatInput.focus();
+}
+
+function cancelReply(){
+  replyTarget=null;
+  chatReplyPreview.hidden=true;
+}
+
+$("cancelReply")?.addEventListener("click",cancelReply);
+
+async function copyMessage(message){
+  const text=message.type==="voice" ? "Voice note" : (message.text||"");
+  if(!text){toast("Nothing to copy");return;}
+  try{
+    await navigator.clipboard.writeText(text);
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=text; area.style.position="fixed"; area.style.opacity="0";
+    document.body.appendChild(area); area.select(); document.execCommand("copy"); area.remove();
+  }
+  toast("Message copied");
+}
+
+function closeMessageActions(){
+  document.getElementById("messageActionSheet")?.remove();
+}
+
+function showMessageActions(message){
+  closeMessageActions();
+  const own=message.visitorId===visitorId;
+  const sheet=document.createElement("div");
+  sheet.id="messageActionSheet";
+  sheet.className="message-action-backdrop";
+  sheet.innerHTML=`
+    <div class="message-action-sheet" role="dialog" aria-label="Message options">
+      <div class="message-action-handle"></div>
+      <div class="message-action-preview">
+        <strong>${esc(message.name||"Fan")}</strong>
+        <span>${esc(replyPreviewText(message))}</span>
+      </div>
+      <button type="button" data-action="copy"><i data-lucide="copy"></i><span>Copy</span></button>
+      <button type="button" data-action="reply"><i data-lucide="reply"></i><span>Reply</span></button>
+      ${own?`<button type="button" class="danger" data-action="delete"><i data-lucide="trash-2"></i><span>Delete</span></button>`:""}
+      <button type="button" class="cancel" data-action="cancel">Cancel</button>
+    </div>`;
+  document.body.appendChild(sheet);
+  lucide.createIcons();
+
+  sheet.addEventListener("click",async e=>{
+    if(e.target===sheet || e.target.closest('[data-action="cancel"]')){
+      closeMessageActions(); return;
+    }
+    const action=e.target.closest("[data-action]")?.dataset.action;
+    if(!action)return;
+    if(action==="copy"){
+      await copyMessage(message); closeMessageActions();
+    }else if(action==="reply"){
+      beginReply(message); closeMessageActions();
+    }else if(action==="delete" && own){
+      if(!confirm("Delete this message?"))return;
+      try{
+        await deleteChat(matchId,message.id);
+        if(replyTarget?.id===message.id) cancelReply();
+        toast("Message deleted");
+      }catch(err){
+        console.error(err); toast("Could not delete message");
+      }
+      closeMessageActions();
+    }
+  });
+}
+
+function renderChat(messages){
+  chatMessagesData=messages;
+  if(!messages.length){
+    chatMessages.innerHTML='<div class="chat-empty"><i data-lucide="message-circle"></i><strong>No messages yet</strong><span>Be the first to say something.</span></div>';
+    lucide.createIcons(); return;
+  }
+
+  chatMessages.innerHTML=messages.map(m=>{
+    const own=m.visitorId===visitorId;
+    const reply=m.replyTo?`
+      <div class="chat-reply-quote">
+        <strong>${esc(m.replyTo.name||"Fan")}</strong>
+        <span>${esc(m.replyTo.type==="voice"?"🎤 Voice note":(m.replyTo.text||""))}</span>
+      </div>`:"";
+
+    const body=m.type==="voice"&&m.audioData
+      ? `<audio controls preload="none" src="${m.audioData}"></audio>`
+      : `<p>${esc(m.text||"")}</p>`;
+
+    return `<div class="chat-message ${own?"mine":""}" data-message-id="${esc(m.id)}">
+      <div class="chat-avatar">${esc((m.name||"F").charAt(0).toUpperCase())}</div>
+      <div class="chat-message-content">
+        <strong>${esc(m.name||"Fan")}${own?' <small>You</small>':""}</strong>
+        ${reply}
+        ${body}
+      </div>
+    </div>`;
+  }).join("");
+
+  chatMessages.scrollTop=chatMessages.scrollHeight;
+  lucide.createIcons();
+}
+
+listenForChat(matchId,renderChat,e=>console.warn(e));
+
+chatMessages?.addEventListener("contextmenu",e=>{
+  const item=e.target.closest(".chat-message");
+  if(!item)return;
+  e.preventDefault();
+  const message=chatMessagesData.find(m=>m.id===item.dataset.messageId);
+  if(message)showMessageActions(message);
+});
+
+chatMessages?.addEventListener("pointerdown",e=>{
+  const item=e.target.closest(".chat-message");
+  if(!item)return;
+  clearTimeout(longPressTimer);
+  longPressStartX=e.clientX;
+  longPressStartY=e.clientY;
+  longPressTriggered=false;
+  const message=chatMessagesData.find(m=>m.id===item.dataset.messageId);
+  if(!message)return;
+  longPressTimer=setTimeout(()=>{
+    longPressTriggered=true;
+    showMessageActions(message);
+  },650);
+});
+
+chatMessages?.addEventListener("pointermove",e=>{
+  const dx=e.clientX-longPressStartX;
+  const dy=e.clientY-longPressStartY;
+  if(Math.hypot(dx,dy)>12){
+    clearTimeout(longPressTimer);
+  }
+},{passive:true});
+
+["pointerup","pointercancel","pointerleave"].forEach(type=>{
+  chatMessages?.addEventListener(type,()=>{
+    clearTimeout(longPressTimer);
+  },{passive:true});
+});
+
+chatForm?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const text=chatInput.value.trim();
+  if(!text)return;
+  chatInput.value="";
+  try{
+    await sendChat(matchId,{
+      visitorId,name:visitorName,text,type:"text",
+      replyTo:replyTarget?{id:replyTarget.id,name:replyTarget.name,text:replyTarget.text,type:replyTarget.type}:null
+    });
+    cancelReply();
+  }catch(err){console.error(err);toast("Message could not be sent");}
+});
+
+document.querySelectorAll("[data-emoji]").forEach(b=>b.addEventListener("click",()=>{
+  chatInput.value+=b.dataset.emoji; chatInput.focus();
+}));
+
+$("emojiButton")?.addEventListener("click",()=>{
+  chatInput.value+="😊"; chatInput.focus();
+});
+
+// Voice note, limited to 8 seconds.
+let recorder=null,chunks=[],recordTimer=null;
+$("voiceButton")?.addEventListener("click",async()=>{
+ const btn=$("voiceButton");
+ if(recorder?.state==="recording"){recorder.stop();return;}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast("Voice notes are not supported in this browser");return;}
+ try{
+   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   chunks=[];recorder=new MediaRecorder(stream);const started=Date.now();
+   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+   recorder.onstop=async()=>{
+     stream.getTracks().forEach(t=>t.stop());clearTimeout(recordTimer);btn.classList.remove("recording");
+     const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+     if(blob.size>280000){toast("Voice note is too large; keep it short");return;}
+     const reader=new FileReader();
+     reader.onloadend=async()=>{
+       try{
+         await sendChat(matchId,{
+           visitorId,name:visitorName,type:"voice",audioData:reader.result,
+           duration:Math.round((Date.now()-started)/1000),
+           replyTo:replyTarget?{id:replyTarget.id,name:replyTarget.name,text:replyTarget.text,type:replyTarget.type}:null
+         });
+         cancelReply();toast("Voice note sent");
+       }catch(err){console.error(err);toast("Voice note could not be sent");}
+     };
+     reader.readAsDataURL(blob);
+   };
+   recorder.start();btn.classList.add("recording");toast("Recording... tap mic to stop");
+   recordTimer=setTimeout(()=>{if(recorder?.state==="recording")recorder.stop();},8000);
+ }catch(err){console.error(err);toast("Microphone permission was denied");}
+});
+
+// Presence
+connectPresence(matchId,visitorId).catch(e=>console.warn("Presence",e));
+listenForPresence(matchId,data=>{$("onlineCount").textContent=`● ${Object.keys(data||{}).length} online`;});
+
+// Admin announcements
+let lastAnnouncement=0;
+listenForCommand(matchId,"announcement",cmd=>{if(!cmd||cmd.timestamp<=lastAnnouncement)return;lastAnnouncement=cmd.timestamp;toast(cmd.text||"Announcement");});
+
+// Admin-triggered ad overlay. This is the display command; replace the content with an ad-network SDK later.
+let lastAd=0;
+listenForCommand(matchId,"rewardedAd",cmd=>{if(!cmd||!cmd.show||cmd.timestamp<=lastAd)return;lastAd=cmd.timestamp;showRewardedOverlay();});
+function showRewardedOverlay(){
+ const old=document.getElementById("rewardedOverlay");if(old)old.remove();
+ const box=document.createElement("div");box.id="rewardedOverlay";box.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:99999;display:grid;place-items:center;padding:24px;backdrop-filter:blur(6px)";
+ box.innerHTML=`<div style="width:min(420px,100%);background:#0b1628;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;text-align:center;color:#fff;box-shadow:0 20px 80px rgba(0,0,0,.5)"><small style="opacity:.6">ADVERTISEMENT</small><h2 style="margin:14px 0 8px">Support the match</h2><p style="opacity:.75">Thanks for supporting MatchLive.</p><div id="adTimer" style="font-size:28px;font-weight:800;margin:22px">5</div><button id="closeRewarded" disabled style="border:0;border-radius:12px;padding:12px 22px;font-weight:800">Continue</button></div>`;
+ document.body.appendChild(box);let n=5;const timer=setInterval(()=>{n--;$("adTimer").textContent=n;if(n<=0){clearInterval(timer);$("closeRewarded").disabled=false;}},1000);$("closeRewarded").addEventListener("click",()=>box.remove());
+}
+
+// Firebase match listener is the single source of truth.
+if(!matchId){toast("No match selected");}else{listenForMatch(matchId,m=>{if(!m){toast("Match not found");return;}renderMatch(m);},e=>toast("Firebase error: "+(e?.code||e?.message||"connection failed")));}
+</script>
+
+
+
+</body>
+</html>

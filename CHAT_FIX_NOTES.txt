@@ -1,0 +1,13 @@
+Fixed the mobile long-press implementation.
+
+The previous implementation cancelled the timer on every pointermove. On Android,
+a finger can generate tiny pointer movements while being held, so the 550ms timer
+could be cancelled before it opened the options.
+
+The new implementation:
+- waits 650ms;
+- tolerates small finger movement;
+- cancels only after >12px movement;
+- keeps right-click/context menu support on desktop;
+- prevents native text selection/callout on chat messages;
+- includes a fallback if crypto.randomUUID is unavailable.
